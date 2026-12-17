@@ -3834,3 +3834,37 @@ body { background: var(--cream); color: var(--ink); }
     animation: none;
   }
 }
+
+/* RODAPÉ — ALINHAMENTO DOS LINKS */
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.footer-separator {
+  opacity: .4;
+}
+
+.footer-right .footer-privacy {
+  text-decoration: none;
+}
+
+.footer-right .footer-privacy:hover {
+  color: #db9f7d;
+  text-decoration: underline;
+}
+
+/* Adaptação para celular */
+
+@media (max-width: 760px) {
+  .footer-right {
+    justify-content: center;
+    margin-left: 0;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
