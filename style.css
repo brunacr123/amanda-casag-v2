@@ -3566,3 +3566,16 @@ body { background: var(--cream); color: var(--ink); }
 
 .footer-bottom a { text-decoration: underline; }
 
+/* RODAPÉ — POLÍTICA DE PRIVACIDADE */
+
+.footer-privacy {
+  color: inherit;
+  font-size: inherit;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.footer-privacy:hover {
+  color: #db9f7d;
+  text-decoration: underline;
+}
