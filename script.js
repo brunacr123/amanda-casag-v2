@@ -485,3 +485,57 @@ document.querySelectorAll(".back-top").forEach((link) => {
   createDots();
 
 })();
+
+
+// MOBILE — RECOLHER CABEÇALHO DURANTE A ROLAGEM
+
+(() => {
+  const mobileHeader = document.querySelector(".site-header");
+  const mobileMenu = document.querySelector(".menu-toggle");
+  const mobileScreen = window.matchMedia("(max-width: 760px)");
+
+  if (!mobileHeader) return;
+
+  let lastScroll = Math.max(0, window.scrollY);
+
+  window.addEventListener("scroll", () => {
+    const currentScroll = Math.max(0, window.scrollY);
+
+    if (!mobileScreen.matches) {
+      mobileHeader.classList.remove("mobile-hidden");
+      lastScroll = currentScroll;
+      return;
+    }
+
+    const menuIsOpen =
+      mobileMenu?.getAttribute("aria-expanded") === "true";
+
+    if (menuIsOpen || currentScroll < 80) {
+      mobileHeader.classList.remove("mobile-hidden");
+      lastScroll = currentScroll;
+      return;
+    }
+
+    if (Math.abs(currentScroll - lastScroll) < 8) {
+      return;
+    }
+
+    mobileHeader.classList.toggle(
+      "mobile-hidden",
+      currentScroll > lastScroll
+    );
+
+    lastScroll = currentScroll;
+
+  }, { passive: true });
+
+  mobileScreen.addEventListener("change", () => {
+    mobileHeader.classList.remove("mobile-hidden");
+    lastScroll = Math.max(0, window.scrollY);
+  });
+
+  mobileHeader.addEventListener("focusin", () => {
+    mobileHeader.classList.remove("mobile-hidden");
+  });
+
+})();
