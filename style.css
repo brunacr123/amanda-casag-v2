@@ -4067,3 +4067,103 @@ body { background: var(--cream); color: var(--ink); }
   }
 }
 
+/* =========================================================
+   AJUSTES MOBILE FINOS — HERO / INSTAGRAM / SOBRE MIM
+   cole no final do style.css
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+  /* 1) FOTO DA PRIMEIRA DOBRA — subir levemente a Amanda */
+  .hero-photo {
+    object-position: center 14%;
+  }
+
+  .hero-photo-wrap {
+    height: min(104vw, 500px);
+  }
+
+  /* 2) INSTAGRAM — reorganizar cabeçalho do perfil */
+  .ig-profile {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-areas:
+      "avatar info"
+      "avatar follow";
+    align-items: start;
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+
+  .ig-profile > a:first-child {
+    grid-area: avatar;
+  }
+
+  .ig-profile-info {
+    grid-area: info;
+    min-width: 0;
+  }
+
+  .ig-follow {
+    grid-area: follow;
+    justify-self: start;
+    margin-top: 2px;
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+
+  .ig-username {
+    margin-bottom: 4px;
+  }
+
+  .ig-profile-info strong {
+    display: block;
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .ig-profile-info p {
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  /* 3) SOBRE MIM — corrigir moldura e balões abaixo da foto */
+  .about-visual {
+    padding: 14px 0 24px;
+  }
+
+  .about-visual::before {
+    left: 14px;
+    top: 0;
+    width: calc(100% - 28px);
+    height: min(92vw, 430px);
+  }
+
+  .about-photo-frame {
+    height: min(118vw, 500px);
+  }
+
+  .about-photo-frame img {
+    object-position: center 16%;
+  }
+
+  .about-values {
+    justify-content: center;
+    gap: 10px 12px;
+    margin: 18px auto 0;
+    padding: 0 6px;
+  }
+
+  .about-values span {
+    font-size: 12px;
+    padding: 9px 16px;
+    line-height: 1.15;
+  }
+
+  .about-credentials {
+    margin-top: 26px;
+    gap: 22px;
+  }
+}
