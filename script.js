@@ -1,6 +1,6 @@
 /* Ajuste os dados de contato aqui, se necessário. */
 const SITE_CONFIG = {
-  whatsapp: "5551992592619",
+  whatsapp: "5553991413347",
   defaultMessage: "Olá, Amanda! Gostaria de saber mais sobre os atendimentos."
 };
 
