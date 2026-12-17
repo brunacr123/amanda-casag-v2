@@ -4167,3 +4167,67 @@ body { background: var(--cream); color: var(--ink); }
     gap: 22px;
   }
 }
+
+/* CABEÇALHO MOBILE — VERSÃO COMPACTA */
+
+@media (max-width: 760px) {
+
+  html {
+    scroll-padding-top: 68px;
+  }
+
+  /* Altura do cabeçalho */
+
+  .site-header .header-inner {
+    min-height: 60px;
+    height: 60px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* Logo original */
+
+  .site-header .brand-logo {
+    height: 40px;
+    max-height: 40px;
+    width: auto;
+  }
+
+  /* Menu hambúrguer */
+
+  .site-header .menu-toggle {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+
+  .site-header .menu-toggle::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(88,119,100,.25);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .site-header .menu-toggle span {
+    width: 17px;
+  }
+
+  /* Posição do menu aberto */
+
+  .site-header .main-nav {
+    top: 60px;
+  }
+
+  /* Espaçamento da apresentação */
+
+  .hero {
+    padding-top: 86px;
+  }
+
+}
